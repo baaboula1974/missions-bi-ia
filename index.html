@@ -5,74 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missions Data, BI et IA — Anouar</title>
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:32px 20px;color:#1a1a2e;line-height:1.6}
-h1{font-size:2em;margin-bottom:.2em} h2{margin-top:2em;border-bottom:2px solid #eee;padding-bottom:.3em}
-.card{border:1px solid #ddd;border-radius:12px;padding:20px;margin:16px 0}
-.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.85em;font-weight:700}
-.green{background:#dcfce7}.amber{background:#fef3c7}.red{background:#fee2e2}.unknown{background:#e5e7eb}
-a{color:#1d4ed8}
-code{background:#f3f4f6;padding:2px 6px;border-radius:6px}
-.schema{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9em}
+:root{--bg:#0b1220;--bg2:#111c33;--card:#16233f;--line:#24365a;--text:#e8eefb;--muted:#a7b4d0;--accent:#38bdf8;--accent2:#a78bfa;--green:#34d399;--amber:#fbbf24;--red:#f87171;--grey:#9ca3af}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#0b1220 0%,#0e1a30 55%,#0b1220 100%);color:var(--text);line-height:1.65}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:64px 0 32px;text-align:left}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:700}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;margin:.4em 0 .3em;background:linear-gradient(90deg,#fff,#7dd3fc 55%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:1.15rem;color:var(--muted);max-width:640px}
+.lede strong{color:var(--text)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--muted)}
+.pill b{color:var(--text)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card .tag{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.card h3{margin:.5em 0 .3em;font-size:1.25rem}
+.card p{color:var(--muted);margin:.4em 0 1em}
+.time{font-size:1.6rem;font-weight:800;color:#fff}
+.time span{font-size:.85rem;font-weight:600;color:var(--muted)}
+.card a{color:var(--accent);font-weight:700;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.m1 .tag{color:#7dd3fc}.m2 .tag{color:#c4b5fd}
+h2{margin:56px 0 8px;font-size:1.5rem}
+.sub{color:var(--muted);margin:0 0 20px}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;white-space:pre-wrap;overflow-x:auto}
+.flow b{color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.step{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step .n{font-size:1.4rem;font-weight:800;color:var(--accent)}
+.step h4{margin:.4em 0 .3em}
+.step p{color:var(--muted);font-size:.95rem;margin:0}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:640px){.badges{grid-template-columns:1fr}}
+.badge-card{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:800;letter-spacing:.05em}
+.g{background:rgba(52,211,153,.15);color:var(--green)}
+.a{background:rgba(251,191,36,.15);color:var(--amber)}
+.r{background:rgba(248,113,113,.15);color:var(--red)}
+.u{background:rgba(156,163,175,.18);color:#d1d5db}
+.badge-card p{color:var(--muted);margin:.6em 0 0;font-size:.95rem}
+.docs{display:grid;gap:10px;margin-top:16px}
+.docs a{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px 20px;color:var(--text);text-decoration:none;font-weight:600}
+.docs a:hover{border-color:var(--accent)}
+.docs a span{color:var(--accent)}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer a{color:var(--accent);text-decoration:none}
 </style>
 </head>
 <body>
-<h1>Missions Data, BI et IA</h1>
-<p><strong>Anouar</strong> — BI Technical Lead chez Stellantis (automobile, banque et assurance).<br>
-Objectif : devenir architecte de référence Data, Business Intelligence, Microsoft Fabric, DataViz et IA appliquée à la BI.</p>
-<p>Sources publiques uniquement. Données synthétiques uniquement. Aucune donnée professionnelle, aucun identifiant, aucun secret.</p>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">Data · BI · Microsoft Fabric · IA</div>
+<h1>Missions<br>Data, BI et IA</h1>
+<p class="lede"><strong>Anouar</strong> — BI Technical Lead chez Stellantis (automobile, banque et assurance).<br>Objectif : devenir architecte de référence en Data, Business Intelligence, Fabric, DataViz et IA appliquée à la BI.</p>
+<div class="pills"><span class="pill"><b>Sources publiques</b> uniquement</span><span class="pill"><b>Données synthétiques</b> uniquement</span><span class="pill">Aucune donnée professionnelle</span></div>
+</header>
 
-<h2>Les 4 missions</h2>
-<div class="card">
-<h3>Mission 01 — Briefing BI &amp; IA quotidien</h3>
-<p><strong>Chaque jour à 8h</strong> (heure du Maroc). Technology Radar, Masterclass technique, AI Innovation Lab, Kiro Engineering Challenge, Security &amp; CISO Watch.</p>
-<p><a href="docs/mission-01.html">Lire la Mission 01 →</a></p>
+<section>
+<div class="grid">
+<div class="card m1">
+<div class="tag">Mission 01 · Tous les jours</div>
+<div class="time">08:00 <span>heure du Maroc</span></div>
+<h3>Briefing BI &amp; IA quotidien</h3>
+<p>Technology Radar, Masterclass technique, AI Innovation Lab, Kiro Engineering Challenge, Security &amp; CISO Watch.</p>
+<a href="docs/mission-01.html">Lire la Mission 01 →</a>
 </div>
-<div class="card">
-<h3>Mission 01 — Dossier d'innovation hebdomadaire</h3>
-<p><strong>Chaque dimanche à 8h.</strong> Synthèse de la semaine, POC sur données synthétiques, schéma d'architecture, Security Impact Assessment, synthèse exécutive FR / EN.</p>
+<div class="card m1">
+<div class="tag">Mission 01 · Hebdomadaire</div>
+<div class="time">Dimanche <span>08:00</span></div>
+<h3>Dossier d'innovation</h3>
+<p>Synthèse de la semaine, POC sur données synthétiques, schéma d'architecture, Security Impact Assessment, synthèse exécutive FR / EN.</p>
 </div>
-<div class="card">
-<h3>Mission 02 — Innovation BI &amp; IA quotidienne</h3>
-<p><strong>Chaque jour à 19h.</strong> Une innovation concrète, démontrable et réutilisable, avec un prompt Kiro complet pour construire le POC. Sans répéter la veille de la Mission 01.</p>
-<p><a href="docs/mission-02.html">Lire la Mission 02 →</a></p>
+<div class="card m2">
+<div class="tag">Mission 02 · Tous les jours</div>
+<div class="time">19:00 <span>heure du Maroc</span></div>
+<h3>Innovation BI &amp; IA quotidienne</h3>
+<p>Une innovation concrète, démontrable et réutilisable, avec un prompt Kiro complet pour construire le POC.</p>
+<a href="docs/mission-02.html">Lire la Mission 02 →</a>
 </div>
-<div class="card">
-<h3>Mission 02 — POC d'innovation hebdomadaire</h3>
-<p><strong>Chaque samedi à 19h.</strong> Le POC le plus prometteur de la semaine, avec architecture, code, données de test synthétiques, critères de validation et stratégie d'industrialisation. La feuille de route 12 mois évolue avec chaque POC.</p>
+<div class="card m2">
+<div class="tag">Mission 02 · Hebdomadaire</div>
+<div class="time">Samedi <span>19:00</span></div>
+<h3>POC d'innovation</h3>
+<p>Le POC le plus prometteur de la semaine, avec architecture, code, données de test synthétiques et stratégie d'industrialisation.</p>
 </div>
+</div>
+</section>
 
+<section>
 <h2>Comment tout s'articule</h2>
-<div class="schema">Briefing quotidien (8h) ──┐
-Dossier hebdo (dim. 8h) ──┼──► Secure AI-Powered BI Engineering Framework
+<p class="sub">Quatre rendez-vous par semaine qui alimentent un même framework.</p>
+<div class="flow">Briefing quotidien (8h) ──┐
+Dossier hebdo (dim. 8h) ──┼──► <b>Secure AI-Powered BI Engineering Framework</b>
 Innovation quotidienne (19h) ──┤
 POC hebdo (sam. 19h) ────┘
         │
         ▼
   Modèles sémantiques audités, préparés pour l'IA,
   testés avant / après, gouvernés et documentés.</div>
+</section>
 
+<section>
 <h2>Méthode de travail</h2>
-<div class="schema">Muse = architecte (specs, plans, prompts Kiro, grilles de validation, mémoire)
-  ↓
-Kiro = exécuteur local dans l'IDE (fichiers, code, tests, données synthétiques)
-  ↓
-Anouar = pilote / relecteur (valide, décide, publie)</div>
+<div class="steps">
+<div class="step"><div class="n">01</div><h4>Baaboula, architecte</h4><p>Specs, plans de session, prompts Kiro, grilles de validation, mémoire des missions.</p></div>
+<div class="step"><div class="n">02</div><h4>Kiro, exécuteur</h4><p>Crée fichiers, code et tests localement dans l'IDE, sur données synthétiques.</p></div>
+<div class="step"><div class="n">03</div><h4>Anouar, pilote</h4><p>Valide, décide, publie. Rien ne part en production sans validation.</p></div>
+</div>
+</section>
 
+<section>
 <h2>Classification sécurité</h2>
-<p><span class="badge green">GREEN</span> Recherche publique ou expérimentation synthétique à faible risque apparent.<br>
-<span class="badge amber">AMBER</span> Validation de sécurité nécessaire avant toute mise en œuvre.<br>
-<span class="badge red">RED</span> Risque inacceptable ou incompatible avec les contraintes.<br>
-<span class="badge unknown">UNKNOWN</span> Informations insuffisantes pour classer. En cas de doute : AMBER ou UNKNOWN, jamais GREEN.</p>
-<p>Aucune mise en œuvre professionnelle sans validation CISO / DPO / Architecture. Aucun outil déclaré conforme sans preuve formelle.</p>
+<p class="sub">Chaque innovation est classée. En cas de doute : AMBER ou UNKNOWN, jamais GREEN.</p>
+<div class="badges">
+<div class="badge-card"><span class="badge g">GREEN</span><p>Recherche publique ou expérimentation synthétique à faible risque apparent.</p></div>
+<div class="badge-card"><span class="badge a">AMBER</span><p>Validation de sécurité nécessaire avant toute mise en œuvre.</p></div>
+<div class="badge-card"><span class="badge r">RED</span><p>Risque inacceptable ou incompatible avec les contraintes identifiées.</p></div>
+<div class="badge-card"><span class="badge u">UNKNOWN</span><p>Informations insuffisantes pour classer.</p></div>
+</div>
+<p class="sub" style="margin-top:16px">Aucune mise en œuvre professionnelle sans validation CISO / DPO / Architecture. Aucun outil déclaré conforme sans preuve formelle.</p>
+</section>
 
+<section>
 <h2>Documents</h2>
-<ul>
-<li><a href="docs/mission-01.html">Mission 01 — Briefing et dossier hebdomadaire</a></li>
-<li><a href="docs/mission-02.html">Mission 02 — AI-Driven BI Innovation Lab</a></li>
-<li><a href="docs/framework.html">Secure AI-Powered BI Engineering Framework</a></li>
-<li><a href="docs/securite.html">Classification sécurité GREEN / AMBER / RED / UNKNOWN</a></li>
-<li><a href="https://github.com/baaboula1974/missions-bi-ia">Dépôt GitHub</a></li>
-</ul>
-<p><em>Dernière mise à jour : 19 décembre 2026.</em></p>
+<div class="docs">
+<a href="docs/mission-01.html">Mission 01 — Briefing et dossier hebdomadaire <span>→</span></a>
+<a href="docs/mission-02.html">Mission 02 — AI-Driven BI Innovation Lab <span>→</span></a>
+<a href="docs/framework.html">Secure AI-Powered BI Engineering Framework <span>→</span></a>
+<a href="docs/securite.html">Classification sécurité GREEN / AMBER / RED / UNKNOWN <span>→</span></a>
+</div>
+</section>
+
+<footer>
+Dépôt public : <a href="https://github.com/baaboula1974/missions-bi-ia">github.com/baaboula1974/missions-bi-ia</a><br>
+Dernière mise à jour : 19 décembre 2026.
+</footer>
+</div>
 </body>
 </html>
