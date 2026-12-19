@@ -1,10 +1,15 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Classification sécurité</title><style>body{font-family:system-ui,sans-serif;max-width:820px;margin:0 auto;padding:32px 20px;line-height:1.6;color:#1a1a2e}a{color:#1d4ed8}.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-weight:700}.green{background:#dcfce7}.amber{background:#fef3c7}.red{background:#fee2e2}.unknown{background:#e5e7eb}</style></head><body>
-<p><a href="../index.html">← Portail des missions</a></p>
-<h1>Classification sécurité — GREEN / AMBER / RED / UNKNOWN</h1>
-<p><span class="badge green">GREEN</span> — Recherche publique ou expérimentation synthétique à faible risque apparent, sous réserve des règles internes.</p>
-<p><span class="badge amber">AMBER</span> — Validation de sécurité nécessaire avant toute mise en œuvre.</p>
-<p><span class="badge red">RED</span> — Risque inacceptable ou incompatible avec les contraintes identifiées.</p>
-<p><span class="badge unknown">UNKNOWN</span> — Informations insuffisantes pour classer.</p>
-<p>En cas de doute : UNKNOWN ou AMBER, jamais GREEN. Ne jamais déclarer un outil conforme ou approuvé par le CISO sans preuve formelle. Aucune mise en œuvre professionnelle sans validation CISO / DPO / Architecture.</p>
-<p>Pour chaque innovation, évaluer : flux de données, hébergement, conservation, utilisation éventuelle pour l'entraînement IA, authentification et permissions, moindre privilège, risques d'exfiltration, supply chain, dépendances et vulnérabilités, journalisation et audit, RGPD, DORA et réglementations applicables.</p>
-</body></html>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Classification sécurité</title><style>
+:root{--bg:#0b1220;--card:#16233f;--line:#24365a;--text:#e8eefb;--muted:#a7b4d0;--accent:#38bdf8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#0b1220,#0e1a30 60%,#0b1220);color:var(--text);line-height:1.65}
+.wrap{max-width:820px;margin:0 auto;padding:40px 20px 64px}
+.back{color:var(--accent);text-decoration:none;font-weight:700}
+h1{font-size:2rem;line-height:1.15;margin:.5em 0 .3em}
+h2{margin-top:2em;font-size:1.3rem}
+p,li{color:var(--muted)}p strong,li strong{color:var(--text)}
+.card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.card p{margin:.3em 0}
+.badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:800}
+.g{background:rgba(52,211,153,.15);color:#34d399}.a{background:rgba(251,191,36,.15);color:#fbbf24}.r{background:rgba(248,113,113,.15);color:#f87171}.u{background:rgba(156,163,175,.18);color:#d1d5db}
+</style></head><body><div class="wrap"><p><a class="back" href="../index.html">← Portail des missions</a></p><h1>Classification sécurité</h1><div class="card"><p><span class="badge g">GREEN</span> — Recherche publique ou expérimentation synthétique à faible risque apparent, sous réserve des règles internes.</p><p><span class="badge a">AMBER</span> — Validation de sécurité nécessaire avant toute mise en œuvre.</p><p><span class="badge r">RED</span> — Risque inacceptable ou incompatible avec les contraintes identifiées.</p><p><span class="badge u">UNKNOWN</span> — Informations insuffisantes pour classer.</p></div>
+<p><strong>En cas de doute : UNKNOWN ou AMBER, jamais GREEN.</strong> Ne jamais déclarer un outil conforme ou approuvé par le CISO sans preuve formelle. Aucune mise en œuvre professionnelle sans validation CISO / DPO / Architecture.</p>
+<p>Pour chaque innovation, évaluer : flux de données, hébergement, conservation, utilisation éventuelle pour l'entraînement IA, authentification et permissions, moindre privilège, risques d'exfiltration, supply chain, dépendances et vulnérabilités, journalisation et audit, RGPD, DORA et réglementations applicables.</p></div></body></html>
